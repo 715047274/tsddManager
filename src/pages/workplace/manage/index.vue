@@ -86,6 +86,14 @@ import { BU_DOU_CONFIG } from '@/config';
 // API接口
 import { appGet, appDelete } from '@/api/workplace/app';
 import { accessAppGroupsGet } from '@/api/workplace/access';
+import { useGatewayPick } from '@/hooks/useGatewayPick';
+
+const router = useRouter();
+const gatewayPick = useGatewayPick();
+const openGateway = (appID: string) => {
+  gatewayPick.value = appID;
+  router.push('/workplace/gateway');
+};
 /**
  * 新增应用
  */
@@ -201,7 +209,7 @@ const column = reactive<Column.ColumnOptions[]>([
   {
     prop: 'operation',
     label: '操作',
-    width: 150,
+    width: 240,
     align: 'center',
     render: (scope: any) => {
       return (
@@ -209,6 +217,7 @@ const column = reactive<Column.ColumnOptions[]>([
           <ElButton type="primary" onClick={() => oApplyEidt(scope.row)}>
             编辑
           </ElButton>
+          <ElButton onClick={() => openGateway(scope.row.app_id)}>开放平台</ElButton>
           <ElButton type="danger" onClick={() => onDelApply(scope.row)}>
             删除
           </ElButton>

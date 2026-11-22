@@ -39,6 +39,19 @@ const home: Menu.MenuOptions = {
       }
     },
     {
+      name: 'workplaceGateway',
+      path: '/workplace/gateway',
+      meta: {
+        icon: 'i-bd-api',
+        isAffix: false,
+        isFull: false,
+        isHide: false,
+        isKeepAlive: true,
+        isLink: '',
+        title: '开放平台'
+      }
+    },
+    {
       name: 'workplaceConfiguration',
       path: '/workplace/configuration',
       meta: {
